@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salong Exempel – Boka klippning</title>
+  <meta name="description" content="Boka klippning hos Salong Exempel. Enkelt, snabbt och smidigt online." />
+  <style>
+    :root { --bg:#fafafa; --fg:#111; --muted:#666; --brand:#222; --accent:#0ea5e9; --line:#eaeaea; }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;}
+    a{color:var(--accent);text-decoration:none}
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(8px);background:rgba(250,250,250,.8);border-bottom:1px solid var(--line)}
+    .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+    .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{font-weight:700;letter-spacing:.3px}
+    nav a{margin-left:18px;color:var(--fg)}
+    .hero{padding:54px 0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+    .card .pad{padding:18px}
+    label{display:block;font-size:14px;color:#333;margin:10px 0 6px}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{appearance:none;border:0;background:var(--brand);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer}
+    button:hover{filter:brightness(0.9)}
+    .muted{color:var(--muted);font-size:14px}
+    .section{padding:34px 0;border-top:1px solid var(--line)}
+    .price-list{display:grid;grid-template-columns:1fr auto;gap:8px 16px}
+    .price-list div{padding:8px 0;border-bottom:1px dashed var(--line)}
+    footer{padding:28px 0;color:var(--muted)}
+    @media (max-width: 860px){ .hero{grid-template-columns:1fr} }
+    .notice{padding:12px 14px;border-radius:12px;background:#f1f7ff;border:1px solid #d9ecff;margin:10px 0;color:#0b4b8b;font-size:14px}
+    .success{background:#ecfdf5;border:1px solid #d1fae5;color:#065f46}
+    .error{background:#fef2f2;border:1px solid #fee2e2;color:#991b1b}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">Salong Exempel</div>
+      <nav>
+        <a href="#boka">Boka</a>
+        <a href="#priser">Priser</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Boka klippning online</h1>
+        <p>Välj behandling, tid och fyll i dina uppgifter. Du får en bekräftelse direkt på skärmen.
+        </p>
+        <p class="muted">Öppet: Mån–Fre 10–18, Lör 10–15 • <a href="#kontakt">Se adress</a></p>
+      </div>
+      <div class="card" id="boka">
+        <div class="pad">
+          <h2 style="margin:0 0 8px">Bokningsformulär</h2>
+          <form id="bookingForm" novalidate>
+            <label for="service">Behandling</label>
+            <select id="service" required>
+              <option value="">Välj…</option>
+              <option value="Klippning 30">Klippning – 30 min</option>
+              <option value="Klippning & Skägg 60">Klippning & Skägg – 60 min</option>
+              <option value="Barnklippning 30">Barnklippning – 30 min</option>
+            </select>
+
+            <div class="row">
+              <div>
+                <label for="date">Datum</label>
+                <input id="date" type="date" required />
+              </div>
+              <div>
+                <label for="time">Tid</label>
+                <input id="time" type="time" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="name">Namn</label>
+                <input id="name" type="text" placeholder="För- och efternamn" required />
+              </div>
+              <div>
+                <label for="phone">Telefon</label>
+                <input id="phone" type="tel" placeholder="070-123 45 67" required />
+              </div>
+            </div>
+
+            <label for="email">E‑post</label>
+            <input id="email" type="email" placeholder="du@example.se" required />
+
+            <label for="notes">Meddelande (valfritt)</label>
+            <textarea id="notes" rows="3" placeholder="Önskemål, t.ex. fade, långt topphår…"></textarea>
+
+            <label style="display:flex;gap:10px;align-items:center;margin-top:12px">
+              <input id="terms" type="checkbox" />
+              <span>Jag godkänner bokningsvillkoren och integritetspolicyn.</span>
+            </label>
+
+            <div id="msg" class="notice" style="display:none"></div>
+
+            <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+              <button type="submit">Boka tid</button>
+              <span class="muted">Du får bekräftelse direkt här.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="priser" class="section">
+      <h2>Priser</h2>
+      <div class="card"><div class="pad">
+        <div class="price-list">
+          <div>Klippning</div><div>450 kr</div>
+          <div>Klippning & Skägg</div><div>650 kr</div>
+          <div>Barnklippning</div><div>350 kr</div>
+        </div>
+        <p class="muted" style="margin-top:10px">Priser inkl. moms. Avbokning senast 24 h innan.</p>
+      </div></div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <h2>Hitta hit</h2>
+      <div class="card"><div class="pad">
+        <p>Adress: Exempelgatan 12, 111 22 Stockholm</p>
+        <p>E‑post: <a href="mailto:info@salongexempel.se">info@salongexempel.se</a> • Telefon: <a href="tel:+468123456">08‑123 456</a></p>
+        <p class="muted">Öppet: Mån–Fre 10–18, Lör 10–15</p>
+      </div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Salong Exempel</div>
+  </footer>
+
+  <script>
+    // Sätt minsta datum till idag
+    const dateEl = document.getElementById('date');
+    const timeEl = document.getElementById('time');
+    const msg = document.getElementById('msg');
+    const form = document.getElementById('bookingForm');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const today = new Date();
+    dateEl.min = today.toISOString().slice(0,10);
+
+    // Enkla öppettider (Mån–Fre 10-18, Lör 10-15), inga söndagar
+    function isOpen(dt){
+      const day = dt.getDay(); // 0=sön, 1=mån
+      if(day===0) return false;
+      const h = dt.getHours()+dt.getMinutes()/60;
+      if(day>=1 && day<=5) return h>=10 && h<=18;
+      if(day===6) return h>=10 && h<=15;
+      return false;
+    }
+
+    function showMessage(text, ok=true){
+      msg.textContent = text;
+      msg.className = 'notice ' + (ok ? 'success' : 'error');
+      msg.style.display = 'block';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.style.display = 'none';
+
+      const service = document.getElementById('service').value;
+      const date = dateEl.value;
+      const time = timeEl.value;
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      const terms = document.getElementById('terms').checked;
+
+      if(!service || !date || !time || !name || !phone || !email){
+        showMessage('Fyll i alla obligatoriska fält.', false);
+        return;
+      }
+      if(!terms){
+        showMessage('Du måste godkänna villkoren.', false);
+        return;
+      }
+
+      const dt = new Date(date + 'T' + time);
+      if(!isOpen(dt)){
+        showMessage('Vald tid ligger utanför öppettiderna. Välj en annan tid.', false);
+        return;
+      }
+
+      // Spara lokalt för demo (ersätt med riktig backend senare)
+      const booking = {service, date, time, name, phone, email, notes, createdAt: new Date().toISOString()};
+      const key = 'bookings';
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.push(booking);
+      localStorage.setItem(key, JSON.stringify(list));
+
+      showMessage('Tack, ' + name + '! Din förfrågan är mottagen. Vi bekräftar snarast.', true);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
